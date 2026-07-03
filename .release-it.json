@@ -1,0 +1,5 @@
+{
+  "github": {
+    "releaseNotes": "npx auto-changelog --stdout --commit-limit false -u --hide-credit --starting-version ${version}"
+  }
+}
