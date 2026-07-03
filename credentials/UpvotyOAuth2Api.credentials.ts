@@ -31,6 +31,16 @@ export class UpvotyOAuth2Api implements ICredentialType {
 			default: 'https://api.upvotyfeedback.com/oauth/token',
 		},
 		{
+			displayName: 'Auth URI Query Parameters',
+			name: 'authQueryParameters',
+			type: 'hidden',
+			// RFC 8707 audience binding — tells Upvoty this token is scoped to the
+			// v1 API and cannot be replayed against the MCP host (or vice versa).
+			// n8n appends this to the /authorize redirect; the server persists it
+			// with the auth code and carries it through /token and refresh.
+			default: 'resource=https://api.upvotyfeedback.com/v1',
+		},
+		{
 			displayName: 'Client ID',
 			name: 'clientId',
 			type: 'hidden',
