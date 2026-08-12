@@ -104,7 +104,7 @@ export async function upvotyOAuth2ApiRequestAllItems(
 }
 
 const SIMPLIFY_FIELDS: Record<string, string[]> = {
-	feedback: ['id', 'title', 'content', 'status', 'category', 'priority', 'votes_count', 'email', 'private', 'archived', 'created_at', 'updated_at'],
+	feedback: ['id', 'title', 'content', 'internal_doc', 'status', 'category', 'priority', 'votes_count', 'email', 'private', 'archived', 'created_at', 'updated_at'],
 	changelog: ['id', 'title', 'content', 'published', 'created_at', 'updated_at'],
 	roadmap: ['id', 'title', 'content', 'status', 'votes_count', 'created_at', 'updated_at'],
 	user: ['id', 'name', 'email', 'avatar', 'role', 'created_at', 'updated_at'],

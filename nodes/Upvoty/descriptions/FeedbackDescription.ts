@@ -129,6 +129,15 @@ export const feedbackFields: INodeProperties[] = [
         description: "Whether the screenshot is restricted to team-only",
       },
       {
+        displayName: "Internal Notes",
+        name: "internal_doc",
+        type: "string",
+        typeOptions: { rows: 4 },
+        default: "",
+        description:
+          "Team-internal notes for this item (HTML supported) — never shown on the portal",
+      },
+      {
         displayName: "Launch Date",
         name: "launch_date",
         type: "string",
@@ -383,6 +392,15 @@ export const feedbackFields: INodeProperties[] = [
         type: "boolean",
         default: false,
         description: "Whether the screenshot is restricted to team-only",
+      },
+      {
+        displayName: "Internal Notes",
+        name: "internal_doc",
+        type: "string",
+        typeOptions: { rows: 4 },
+        default: "",
+        description:
+          "Replaces the team-internal notes for this item (HTML supported) — never shown on the portal",
       },
       {
         displayName: "Launch Date",
