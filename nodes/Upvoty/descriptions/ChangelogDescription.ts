@@ -113,6 +113,39 @@ export const changelogFields: INodeProperties[] = [
 
 	// ------ Get Many ------
 	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: { show: { resource: ['changelog'], operation: ['getMany'] } },
+		options: [
+			{
+				displayName: 'Published',
+				name: 'published',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to return only published entries (true) or only drafts (false)',
+			},
+			{
+				displayName: 'Published After',
+				name: 'published_at_gte',
+				type: 'dateTime',
+				default: '',
+				description:
+					'Only return entries published on or after this timestamp. Drafts have no publication date, so they are excluded whenever this is set.',
+			},
+			{
+				displayName: 'Published Before',
+				name: 'published_at_lte',
+				type: 'dateTime',
+				default: '',
+				description:
+					'Only return entries published on or before this timestamp. Excludes drafts, as Published After does.',
+			},
+		],
+	},
+	{
 		displayName: 'Return All',
 		name: 'returnAll',
 		type: 'boolean',

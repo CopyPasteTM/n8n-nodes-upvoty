@@ -154,7 +154,10 @@ export class Upvoty implements INodeType {
 
 					if (operation === 'get') {
 						const id = this.getNodeParameter('feedbackId', i) as string;
-						response = await upvotyOAuth2ApiRequest.call(this, 'GET', `/feedback-items/${id}`);
+						// internal_doc is expansion-only (team-internal notes); included so
+						// workflows can read it — requires the feedback:read scope the node
+						// already holds
+						response = await upvotyOAuth2ApiRequest.call(this, 'GET', `/feedback-items/${id}`, undefined, { expand: 'internal_doc' });
 					}
 
 					if (operation === 'getMany') {
@@ -313,12 +316,18 @@ export class Upvoty implements INodeType {
 
 					if (operation === 'getMany') {
 						const returnAll = this.getNodeParameter('returnAll', i) as boolean;
+						const filters = this.getNodeParameter('filters', i, {}) as IDataObject;
+						const qs: IDataObject = {};
+						if (filters.published !== undefined) qs['filter[published]'] = filters.published;
+						if (filters.published_at_gte) qs['filter[published_at][gte]'] = filters.published_at_gte;
+						if (filters.published_at_lte) qs['filter[published_at][lte]'] = filters.published_at_lte;
+
 						if (returnAll) {
-							const allItems = await upvotyOAuth2ApiRequestAllItems.call(this, 'GET', '/changelog');
+							const allItems = await upvotyOAuth2ApiRequestAllItems.call(this, 'GET', '/changelog', qs);
 							response = { data: allItems };
 						} else {
 							const limit = this.getNodeParameter('limit', i) as number;
-							response = await upvotyOAuth2ApiRequest.call(this, 'GET', '/changelog', undefined, { 'pagination[perPage]': limit });
+							response = await upvotyOAuth2ApiRequest.call(this, 'GET', '/changelog', undefined, { ...qs, 'pagination[perPage]': limit });
 						}
 					}
 
