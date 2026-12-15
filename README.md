@@ -49,6 +49,13 @@ Receive real-time events from Upvoty via webhooks. Supports 55 event types inclu
 - Roadmap items updated
 - And more
 
+## Rate limits and quota
+
+Upvoty counts this node's API calls per minute and per month for each connected Upvoty project, so every workflow using that connection draws on the same allowance.
+
+- **Per-minute limit** (`429 RATE_LIMITED`): the node waits for the time Upvoty gives in `Retry-After` and sends the request again, up to 3 times, waiting at most 60 seconds each time. On older n8n versions, which don't pass `Retry-After` through to the node, it waits 10, 20 and then 30 seconds. "Return All" pages are retried the same way, so a long list keeps the pages it already fetched. If Upvoty still refuses, the step fails with "Upvoty API rate limit reached".
+- **Monthly quota** (`429 QUOTA_EXCEEDED`): the step fails right away with "Upvoty API monthly quota used up" and the time the quota resets. Retrying won't help until then.
+
 ## Resources
 
 - [Upvoty API Documentation](https://api.upvotyfeedback.com/docs)
